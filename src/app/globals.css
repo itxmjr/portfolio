@@ -1,202 +1,172 @@
 @import "tailwindcss";
 
+/* Theme: data-theme="light|dark" (next-themes) on <html>.
+   Accent: data-accent="violet|cyan|neon" on <html>, server-rendered from settings. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
-  --bg-primary: #030304;
-  --bg-secondary: #0b0b0f;
-  --bg-glass: rgba(6, 13, 20, 0.85);
-  --neon: #00FF7F;
-  --neon-soft: #2de3b8;
-  --text-main: #f5f8ff;
-  --text-muted: #96a2b6;
-  --accent: rgba(0, 255, 127, 0.25);
-
-  --background: #030304;
-  --foreground: #f5f8ff;
+  --bg: #f2f3f5;
+  --surface: #ffffff;
+  --fog: #e5e7ec;
+  --line: #d2d6de;
+  --muted: #5a6070;
+  --fg: #0d0f14;
+  --panel: #0d0f14;
+  --on-panel: #f2f4f8;
+  --panel-line: #232733;
+  --sweep: #0d0f14;
+  --sweep-line: #2a2f3b;
+  color-scheme: light;
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
+[data-theme="dark"] {
+  --bg: #06070a;
+  --surface: #0e1015;
+  --fog: #161921;
+  --line: #242934;
+  --muted: #98a1b1;
+  --fg: #f2f4f8;
+  --panel: #0e1015;
+  --on-panel: #f2f4f8;
+  --panel-line: #242934;
+  --sweep: #1a1d27;
+  --sweep-line: #2f3442;
+  color-scheme: dark;
 }
 
-/* Custom Animations */
-@keyframes trail {
-  0% {
-    transform: scale(1);
-    opacity: 0.9;
+/* --accent: fills. --accent-ink: accent used as text on --bg (AA contrast). --on-accent: text on fills. */
+:root,
+[data-accent="violet"] {
+  --accent: #7c3aed;
+  --accent-ink: #6d28d9;
+  --on-accent: #ffffff;
+}
+[data-theme="dark"],
+[data-theme="dark"][data-accent="violet"] {
+  --accent: #a78bfa;
+  --accent-ink: #c4b5fd;
+  --on-accent: #12082b;
+}
+[data-accent="cyan"] {
+  --accent: #06c8f0;
+  --accent-ink: #0e7490;
+  --on-accent: #03141a;
+}
+[data-theme="dark"][data-accent="cyan"] {
+  --accent: #22d3ee;
+  --accent-ink: #67e8f9;
+  --on-accent: #03141a;
+}
+[data-accent="neon"] {
+  --accent: #00e070;
+  --accent-ink: #047857;
+  --on-accent: #03140b;
+}
+[data-theme="dark"][data-accent="neon"] {
+  --accent: #00ff7f;
+  --accent-ink: #4dffa6;
+  --on-accent: #03140b;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fog: var(--fog);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-fg: var(--fg);
+  --color-panel: var(--panel);
+  --color-on-panel: var(--on-panel);
+  --color-panel-line: var(--panel-line);
+  --color-sweep: var(--sweep);
+  --color-sweep-line: var(--sweep-line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+
+  --font-serif: var(--font-instrument-serif), "Times New Roman", serif;
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@theme {
+  --color-whatsapp: #25d366;
+  --color-signal: #1f9d55;
+  --color-danger: #c2361f;
+
+  --radius-chip: 6px;
+  --radius-control: 14px;
+  --radius-panel: 20px;
+  --radius-card: 28px;
+  --radius-shell: 40px;
+
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-glide: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-reverse: marquee 48s linear infinite reverse;
+  --animate-nudge: nudge 2.4s var(--ease-glide) infinite;
+  --animate-rise: rise 0.9s var(--ease-snap) both;
+  --animate-fade-up: fade-up 0.8s var(--ease-snap) both;
+  --animate-settle: settle 1.6s var(--ease-snap) both;
+  --animate-blink: blink 1.05s steps(1) infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
-
-  100% {
-    transform: scale(0.2);
-    opacity: 0;
+  /* Above-the-fold entrances run in CSS so they paint before hydration (fast LCP). */
+  @keyframes rise {
+    from { transform: translateY(110%); }
+    to { transform: translateY(0); }
   }
-}
-
-@keyframes blink {
-
-  0%,
-  100% {
-    opacity: 1;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(var(--rise, 16px)); }
+    to { opacity: 1; transform: translateY(0); }
   }
-
-  50% {
-    opacity: 0;
+  @keyframes settle {
+    from { transform: scale(1.15); }
+    to { transform: scale(1); }
   }
-}
-
-@keyframes fadeSlide {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
+  @keyframes nudge {
+    0%, 100% { transform: translateY(-3px); }
+    50% { transform: translateY(3px); }
   }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  @keyframes blink {
+    50% { opacity: 0; }
   }
-}
-
-/* Utility classes */
-.animate-trail {
-  animation: trail 0.9s ease-out forwards;
-}
-
-.animate-blink {
-  animation: blink 1s step-end infinite;
-}
-
-.animate-fadeSlide {
-  animation: fadeSlide 0.4s ease;
-}
-
-.grid-bg {
-  background: linear-gradient(transparent 97%, rgba(255, 255, 255, 0.03) 100%),
-    linear-gradient(90deg, transparent 97%, rgba(255, 255, 255, 0.03) 100%);
-  background-size: 40px 40px;
-}
-
-.ambient-glow {
-  position: fixed;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(0, 255, 127, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: -5;
-  transform: translate(-50%, -50%);
-  transition: transform 0.1s ease-out;
-  mix-blend-mode: screen;
 }
 
 html {
+  background: var(--bg);
+  color: var(--fg);
+  overflow-x: clip;
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+body { overflow-x: clip; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
-::selection {
-  background: #00FF7F;
-  color: #000;
-}
+::selection { background: var(--accent); color: var(--on-accent); }
 
-.btn {
-  transition: all 0.25s ease;
-}
+* { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--fg) 25%, transparent) transparent; }
 
-.btn:hover {
-  transform: translateY(-2px) scale(1.01);
-  box-shadow: 0 12px 35px rgba(0, 255, 127, 0.22);
-}
+/* While the splash is up the page beneath stays rendered, but scrolling and hero entrances wait. */
+html[data-splash="on"] body { overflow: hidden; }
+html[data-splash="on"] .hero-anim,
+html[data-splash="on"] .hero-anim * { animation-play-state: paused !important; }
 
-/* Glass Panel Utility */
-.glass-panel {
-  background-color: var(--bg-glass);
-  backdrop-filter: blur(40px);
-}
-
-/* Global Scrollbar - Neon Green (scoped to html/body only to avoid center column leak) */
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  width: 6px;
-}
-
-html::-webkit-scrollbar-track,
-body::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-html::-webkit-scrollbar-thumb,
-body::-webkit-scrollbar-thumb {
-  background: rgba(0, 255, 127, 0.25);
-  border-radius: 10px;
-}
-
-html::-webkit-scrollbar-thumb:hover,
-body::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 255, 127, 0.5);
-}
-
-/* Firefox scrollbar - scoped to html/body only */
-html,
-body {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(0, 255, 127, 0.25) transparent;
-}
-
-/* Custom scrollbar for specific containers */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 4px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(0, 255, 127, 0.3);
-  border-radius: 10px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 255, 127, 0.5);
-}
-
-.custom-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(0, 255, 127, 0.3) transparent;
-}
-
-/* Hidden scrollbar utility - keeps scroll functionality */
-.scrollbar-hidden::-webkit-scrollbar {
-  display: none;
-}
-.scrollbar-hidden {
-  scrollbar-width: none;
-}
-
-/* Shimmer Effect */
-@keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-
-.shimmer {
-  position: relative;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.03);
-}
-
-.shimmer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.05),
-    rgba(255, 255, 255, 0.1),
-    rgba(255, 255, 255, 0.05),
-    transparent
-  );
-  animation: shimmer 1.5s infinite;
-}
+@utility text-display-serif { font-family: var(--font-serif); font-size: clamp(3rem, 8.5vw, 8.5rem); line-height: .92; letter-spacing: -.02em; }
+@utility text-display-sans  { font-family: var(--font-sans); font-weight: 800; font-size: clamp(2.75rem, 7.8vw, 7.75rem); line-height: .9; letter-spacing: -.035em; }
+@utility text-h2-serif      { font-family: var(--font-serif); font-size: clamp(2.5rem, 5vw, 4.75rem); line-height: 1; letter-spacing: -.015em; }
+@utility text-h2-sans       { font-family: var(--font-sans); font-weight: 750; font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: .95; letter-spacing: -.03em; }
+@utility text-lead          { font-family: var(--font-serif); font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.35; }
+@utility font-condensed     { font-stretch: 75%; }
+@utility text-hero-serif    { font-family: var(--font-serif); font-size: clamp(4.5rem, min(19vw, 21svh), 19rem); line-height: .8; letter-spacing: -.03em; }
+@utility text-hero-sans     { font-family: var(--font-sans); font-weight: 800; font-size: clamp(3.25rem, min(11.5vw, 13.5svh), 12rem); line-height: .82; letter-spacing: -.055em; }
+@utility text-statement     { font-family: var(--font-serif); font-size: clamp(2rem, 4.4vw, 4.25rem); line-height: 1.08; letter-spacing: -.02em; }
+@utility text-h3            { font-family: var(--font-sans); font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.5rem); line-height: 1.05; letter-spacing: -.025em; }
+@utility text-eyebrow       { font-size: .6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: .18em; line-height: 1; }
