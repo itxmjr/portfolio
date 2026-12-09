@@ -119,7 +119,7 @@ export const footerCopy = {
   sayHello: "Say hello",
   elsewhere: "Elsewhere",
   rights: "All rights reserved.",
-  company: "Inferacode",
+  company: "InferaCode",
 } as const;
 
 export const terminalCopy = {

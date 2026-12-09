@@ -7,13 +7,13 @@ export const seed: Content = {
   profile: {
     firstName: "Jawad",
     lastName: "ur Rehman",
-    headline: "AI Engineer · Founder @ Inferacode",
+    headline: "AI Engineer · Co-Founder @ InferaCode",
     roles: ["AI Engineer & Founder", "Full-Stack AI Developer", "GenAI Strategist", "LLM Solutions Architect"],
     lead: "I design and ship production GenAI: agentic systems, RAG pipelines and full-stack AI products that move real business numbers.",
     statement:
       "I bridge the gap between sophisticated AI models and real-world utility, owning the last mile from research prototype to a product people pay for.",
     bio: [
-      "I'm M Jawad ur Rehman, an AI engineer and the founder of Inferacode, a software company building AI-first products for startups and businesses.",
+      "I'm M Jawad ur Rehman, an AI engineer and the co-founder & CEO of InferaCode, where we engineer software and AI systems for founders.",
       "My work spans transformer internals (I've built an LLM from scratch), retrieval systems and agent orchestration, through to the Next.js and FastAPI products that put them in front of users.",
     ],
     location: "Lahore, Pakistan",
@@ -40,7 +40,7 @@ export const seed: Content = {
     background: "neural",
     splashEnabled: true,
     typewriterEnabled: true,
-    band: ["Inferacode", "Agentic AI", "RAG Systems", "LLMs from Scratch", "Full-Stack AI", "RC3 Winner", "Ship to Production"],
+    band: ["InferaCode", "Agentic AI", "RAG Systems", "LLMs from Scratch", "Full-Stack AI", "RC3 Winner", "Ship to Production"],
     stats: [
       { value: 2, suffix: "+", label: "Years shipping AI" },
       { value: 10, suffix: "+", label: "AI solutions shipped" },
@@ -48,26 +48,26 @@ export const seed: Content = {
       { value: 3.8, label: "CGPA at UCP (of 4.0)" },
     ],
     seo: {
-      title: "M Jawad ur Rehman · AI Engineer & Founder of Inferacode",
+      title: "M Jawad ur Rehman · AI Engineer & Co-Founder of InferaCode",
       description:
-        "AI engineer and founder of Inferacode. I build agentic systems, RAG pipelines and full-stack AI products, from LLM internals to production.",
-      keywords: ["AI Engineer", "Applied AI Engineer", "Inferacode", "Agentic AI", "RAG", "LLM", "GenAI", "GoHighLevel", "Next.js", "FastAPI", "Django", "PyTorch", "Lahore", "Pakistan"],
+        "AI engineer and co-founder of InferaCode. I build agentic systems, RAG pipelines and full-stack AI products, from LLM internals to production.",
+      keywords: ["AI Engineer", "Applied AI Engineer", "InferaCode", "Agentic AI", "RAG", "LLM", "GenAI", "GoHighLevel", "Next.js", "FastAPI", "Django", "PyTorch", "Lahore", "Pakistan"],
     },
   },
 
   ventures: [
     {
       id: "inferacode",
-      name: "Inferacode",
+      name: "InferaCode",
       kind: "company",
-      role: "Founder & CEO",
+      role: "Co-Founder & CEO",
       since: "2025",
       status: "Operating",
-      tagline: "AI-first software, engineered to ship.",
+      tagline: "We engineer software & AI systems founders bet their company on.",
       description:
-        "A software company building AI products for startups and businesses: agents that automate real workflows, retrieval systems over private data, and the full-stack apps around them.",
-      highlights: ["AI agents & automation", "RAG over private data", "Full-stack product engineering", "AI strategy & consulting"],
-      url: "",
+        "0-to-1 MVPs, production web apps and bespoke intelligent systems for technical founders: autonomous AI agents, custom RAG pipelines and high-velocity full-stack platforms.",
+      highlights: ["AI agents & RAG pipelines", "Full-stack platforms", "14–28 day MVP launches", "Architecture audits"],
+      url: "https://inferacode.com",
     },
     {
       id: "startup",
@@ -237,10 +237,10 @@ export const seed: Content = {
   experience: [
     {
       id: "inferacode",
-      role: "Founder & CEO",
-      org: "Inferacode",
+      role: "Co-Founder & CEO",
+      org: "InferaCode",
       period: "2025 — Present",
-      description: "Running a software company that builds AI agents, RAG systems and full-stack AI products for clients.",
+      description: "Co-founded and run InferaCode, building 0-to-1 MVPs, production web apps and AI systems (agents, RAG pipelines) for founders.",
       tags: ["Leadership", "AI Products", "Agents", "RAG"],
     },
     {
@@ -343,32 +343,7 @@ export const seed: Content = {
     },
   ],
 
-  testimonials: [
-    {
-      id: "sarah-chen",
-      quote:
-        "MJR delivered an exceptional AI chatbot that transformed our customer support. His deep understanding of NLP and clean code made the integration seamless.",
-      name: "Sarah Chen",
-      role: "CTO",
-      company: "TechFlow",
-    },
-    {
-      id: "david-park",
-      quote:
-        "Working with MJR was a game-changer. He built a custom ML pipeline that cut our data processing time by 60%. Highly recommend for any AI project.",
-      name: "David Park",
-      role: "Founder",
-      company: "DataScale",
-    },
-    {
-      id: "emma-rodriguez",
-      quote:
-        "Professional, responsive, and technically brilliant. MJR's music generation tool exceeded our expectations in both quality and delivery time.",
-      name: "Emma Rodriguez",
-      role: "Product Lead",
-      company: "SoundAI",
-    },
-  ],
+  testimonials: [],
 
   radar: [
     { id: "architecture", label: "AI Architecture", value: 98 },
@@ -499,5 +474,36 @@ export const seed: Content = {
     { id: "prototype", title: "Prototype", when: "Week 1", body: "A working slice on your real data, so we validate the AI before building around it." },
     { id: "build", title: "Build", when: "Weeks 2–6", body: "Production engineering with weekly demos: evals, guardrails, UI and integrations." },
     { id: "ship", title: "Ship & support", when: "Launch", body: "Deployed, monitored and documented, with support while it beds in." },
+  ],
+};
+
+/* Kept but not published (loaded into Supabase with published = false).
+   Testimonials from v1 are hidden until confirmed as real client quotes. */
+export const drafts: Partial<Pick<Content, "testimonials">> = {
+  testimonials: [
+    {
+      id: "sarah-chen",
+      quote:
+        "MJR delivered an exceptional AI chatbot that transformed our customer support. His deep understanding of NLP and clean code made the integration seamless.",
+      name: "Sarah Chen",
+      role: "CTO",
+      company: "TechFlow",
+    },
+    {
+      id: "david-park",
+      quote:
+        "Working with MJR was a game-changer. He built a custom ML pipeline that cut our data processing time by 60%. Highly recommend for any AI project.",
+      name: "David Park",
+      role: "Founder",
+      company: "DataScale",
+    },
+    {
+      id: "emma-rodriguez",
+      quote:
+        "Professional, responsive, and technically brilliant. MJR's music generation tool exceeded our expectations in both quality and delivery time.",
+      name: "Emma Rodriguez",
+      role: "Product Lead",
+      company: "SoundAI",
+    },
   ],
 };

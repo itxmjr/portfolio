@@ -1,7 +1,7 @@
 /* Generates supabase/seed.sql from src/lib/content/seed.ts.
    Run: node scripts/export-seed.mts   (Node 22.6+ strips the TypeScript types) */
 import { writeFileSync } from "node:fs";
-import { seed } from "../src/lib/content/seed.ts";
+import { drafts, seed } from "../src/lib/content/seed.ts";
 
 const keys = ["projects", "ventures", "achievements", "certifications", "experience", "testimonials", "services", "skills", "radar", "education", "process"] as const;
 const idOf: Record<string, string> = { projects: "slug" };
@@ -17,6 +17,11 @@ for (const key of keys) {
   if (!rows.length) continue;
   const values = rows.map((r, i) => `(${t(String(r[idOf[key] ?? "id"]))}, ${i}, true, ${q(r)})`).join(",\n  ");
   out.push(`insert into public.${key} (id, sort_order, published, data) values\n  ${values}\non conflict (id) do update set data = excluded.data, sort_order = excluded.sort_order;`);
+}
+for (const [key, rows] of Object.entries(drafts) as [string, Record<string, unknown>[]][]) {
+  if (!rows?.length) continue;
+  const values = rows.map((r, i) => `(${t(String(r[idOf[key] ?? "id"]))}, ${100 + i}, false, ${q(r)})`).join(",\n  ");
+  out.push(`-- drafts: stored but hidden until published in /admin\ninsert into public.${key} (id, sort_order, published, data) values\n  ${values}\non conflict (id) do nothing;`);
 }
 out.push("commit;", "");
 writeFileSync(new URL("../supabase/seed.sql", import.meta.url), out.join("\n\n"));

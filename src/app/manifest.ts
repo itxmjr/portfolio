@@ -3,7 +3,7 @@ import { palette } from "@/lib/theme";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "M Jawad ur Rehman · AI Engineer & Founder of Inferacode",
+    name: "M Jawad ur Rehman · AI Engineer & Co-Founder of InferaCode",
     short_name: "MJR",
     start_url: "/",
     display: "standalone",

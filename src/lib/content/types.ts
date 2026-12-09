@@ -23,7 +23,7 @@ export interface Socials {
 export interface Profile {
   firstName: string;
   lastName: string;
-  headline: string; // "AI Engineer · Founder @ Inferacode"
+  headline: string; // "AI Engineer · Co-Founder @ InferaCode"
   roles: string[]; // typewriter cycle
   lead: string; // hero paragraph
   statement: string; // about statement (words reveal)

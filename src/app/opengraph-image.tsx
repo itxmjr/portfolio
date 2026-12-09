@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { getContent } from "@/lib/content/queries";
 import { palette } from "@/lib/theme";
 
-export const alt = "M Jawad ur Rehman — AI Engineer & Founder of Inferacode";
+export const alt = "M Jawad ur Rehman — AI Engineer & Co-Founder of InferaCode";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
