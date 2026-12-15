@@ -41,8 +41,3 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local design reference (never commit)
-My-Portfolio/
-
-# original portrait photos (source for public/media/portrait/portrait.webp)
-/M Jawad ur Rehman.jp*g
