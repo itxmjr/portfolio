@@ -92,6 +92,7 @@ export const collections: Record<CollectionKey, CollectionDef> = {
       { name: "tagline", label: "Tagline", type: "text", wide: true },
       { name: "description", label: "Description", type: "textarea", wide: true },
       { name: "highlights", label: "Highlights", type: "list", help: "One per line" },
+      { name: "cofounders", label: "Co-founders", type: "rows", help: "Other founders besides you", columns: [{ name: "name", label: "Name", type: "text" }, { name: "role", label: "Role", type: "text" }, { name: "url", label: "Link (optional)", type: "text" }], wide: true },
       { name: "url", label: "Website", type: "url" },
       { name: "logo", label: "Logo", type: "media" },
     ],

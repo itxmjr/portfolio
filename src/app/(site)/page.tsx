@@ -43,7 +43,12 @@ export default async function Home() {
               name: company.name,
               description: company.description,
               ...(company.url && { url: company.url }),
-              founder: { "@id": `${siteUrl}/#person` },
+              ...(company.logo && { logo: company.logo.src.startsWith("/") ? `${siteUrl}${company.logo.src}` : company.logo.src }),
+              ...(/^\d{4}$/.test(company.since) && { foundingDate: company.since }),
+              founder: [
+                { "@id": `${siteUrl}/#person` },
+                ...company.cofounders.map((f) => ({ "@type": "Person", name: f.name, ...(f.role && { jobTitle: f.role }), ...(f.url && { url: f.url }) })),
+              ],
             },
           ]
         : []),

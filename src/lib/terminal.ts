@@ -109,6 +109,7 @@ export function run(raw: string, d: TerminalData): Result {
           line(s(`▍${v.name}`, "accent"), s(`  ${v.role} · since ${v.since} · ${v.status}`, "muted")),
           line(`  ${v.tagline}`),
           line(s(`  ${v.highlights.join("  ·  ")}`, "muted")),
+          ...(v.cofounders.length ? [line(s(`  co-founded with ${v.cofounders.map((f) => (f.role ? `${f.name} (${f.role})` : f.name)).join(", ")}`, "muted"))] : []),
           ...(v.url ? [line("  ", s(v.url, "accent", v.url))] : []),
         ]),
       };

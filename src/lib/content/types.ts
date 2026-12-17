@@ -57,6 +57,12 @@ export interface Settings {
   seo: { title: string; description: string; keywords: string[] };
 }
 
+export interface Cofounder {
+  name: string;
+  role: string;
+  url?: string;
+}
+
 export interface Venture {
   id: string;
   name: string;
@@ -67,6 +73,8 @@ export interface Venture {
   tagline: string;
   description: string;
   highlights: string[];
+  /** Other founders besides you; shown on the card and as founders in JSON-LD. */
+  cofounders: Cofounder[];
   url?: string;
   logo?: Media;
 }

@@ -72,6 +72,7 @@ export const venture = z.object({
   tagline: str,
   description: str,
   highlights: strs,
+  cofounders: z.array(z.object({ name: str.min(1), role: str, url })).default([]),
   url,
   logo: media.optional(),
 });

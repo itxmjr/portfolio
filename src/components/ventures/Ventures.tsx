@@ -33,6 +33,24 @@ function VentureTile({ v, lead }: { v: Venture; lead: boolean }) {
         </h3>
         <p className={cn("mt-4 font-serif italic", lead ? "text-[clamp(1.5rem,2.4vw,2.25rem)] text-accent" : "text-2xl text-accent-ink")}>{v.tagline}</p>
         <p className={cn("mt-5 max-w-[58ch] leading-relaxed", onPanel ? "text-on-panel/70" : "text-muted")}>{v.description}</p>
+        {v.cofounders.length > 0 && (
+          <p className={cn("mt-4 text-sm", onPanel ? "text-on-panel/70" : "text-muted")}>
+            {`${venturesCopy.cofounded} `}
+            {v.cofounders.map((f, i) => (
+              <span key={f.name}>
+                {i > 0 && ", "}
+                {f.url ? (
+                  <a href={f.url} target="_blank" rel="noopener noreferrer" className={cn("font-semibold underline decoration-accent underline-offset-4", onPanel ? "text-on-panel" : "text-fg")}>
+                    {f.name}
+                  </a>
+                ) : (
+                  <span className={cn("font-semibold", onPanel ? "text-on-panel" : "text-fg")}>{f.name}</span>
+                )}
+                {f.role && ` (${f.role})`}
+              </span>
+            ))}
+          </p>
+        )}
         <ul className="mt-6 flex flex-wrap gap-2">
           {v.highlights.map((h) => (
             <li key={h} className={cn("rounded-full px-3.5 py-2 text-sm", onPanel ? "bg-on-panel/[0.08]" : "bg-fog")}>

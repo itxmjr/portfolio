@@ -69,7 +69,7 @@ export const projectsCopy = {
   viewCode: "View code",
 } as const;
 
-export const venturesCopy = { visit: "Visit", since: "Since", status: "Status", role: "Role" } as const;
+export const venturesCopy = { visit: "Visit", since: "Since", status: "Status", role: "Role", cofounded: "Co-founded with" } as const;
 
 export const servicesCopy = { deliverables: "Deliverables", timeline: "Timeline", stack: "Stack", cta: "Start a project", toggle: "Toggle details" } as const;
 

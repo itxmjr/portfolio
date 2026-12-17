@@ -66,8 +66,10 @@ export const seed: Content = {
       tagline: "We engineer software & AI systems founders bet their company on.",
       description:
         "0-to-1 MVPs, production web apps and bespoke intelligent systems for technical founders: autonomous AI agents, custom RAG pipelines and high-velocity full-stack platforms.",
-      highlights: ["AI agents & RAG pipelines", "Full-stack platforms", "14–28 day MVP launches", "Architecture audits"],
-      url: "https://inferacode.com",
+      highlights: ["AI & LLM Systems", "0-to-1 MVP Sprint (14–28 days)", "Scalable Web & SaaS Platforms", "Workflow Automation"],
+      cofounders: [{ name: "Qaseeb Ahmad", role: "Co-Founder & CTO" }],
+      url: "https://www.inferacode.com",
+      logo: { src: "/media/ventures/inferacode.svg", alt: "InferaCode logo", width: 64, height: 64 },
     },
     {
       id: "startup",
@@ -79,6 +81,7 @@ export const seed: Content = {
       tagline: "One line on what the startup does (sample).",
       description: "Replace this in the admin panel with the problem, the product and the traction so far.",
       highlights: ["Problem", "Product", "Traction"],
+      cofounders: [],
     },
   ],
 
