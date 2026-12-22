@@ -105,7 +105,7 @@ export const winsCopy = { inspect: "View photo", source: "View post", close: "Cl
 export const contactCopy = {
   kicker: "Contact",
   headline: { serif: "Let's build", sans: "something real." },
-  lead: "Tell me about the product, the workflow or the idea. I reply within 24 hours.",
+  lead: "Tell me about the product, the workflow or the idea. I reply within 12 hours.",
   whatsapp: { label: "WhatsApp", hint: "Fastest reply", prefill: "Hi Jawad, I found your portfolio and would like to talk about a project." },
   email: { label: "Email", hint: "Detailed briefs" },
   cal: { label: "Book a 30-min call", hint: "Pick a slot that suits you" },

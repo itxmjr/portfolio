@@ -1,6 +1,6 @@
 import {
   siAnthropic, siClaude, siCplusplus, siDocker, siFastapi, siGit, siGithub, siGnubash, siGooglegemini, siHuggingface,
-  siJavascript, siJupyter, siLangchain, siLanggraph, siMarkdown, siMongodb, siN8n, siNextdotjs, siNodedotjs, siNumpy,
+  siJavascript, siJupyter, siKotlin, siLangchain, siLanggraph, siMarkdown, siMongodb, siN8n, siNextdotjs, siNodedotjs, siNumpy,
   siNvidia, siOllama, siOpencv, siPandas, siPlotly, siPostgresql, siPython, siPytorch, siReact, siRedis, siScikitlearn,
   siStreamlit, siSupabase, siTailwindcss, siTensorflow, siTypescript, siVercel,
 } from "simple-icons";
@@ -14,6 +14,7 @@ const glyph = (name: IconName): TechIcon => ({ kind: "glyph", name });
 // First keyword contained in the lowercased tech name wins, so order matters.
 const rules: readonly [string, TechIcon][] = [
   ["next.js", brand(siNextdotjs)],
+  ["kotlin", brand(siKotlin)],
   ["react", brand(siReact)],
   ["typescript", brand(siTypescript)],
   ["javascript", brand(siJavascript)],
