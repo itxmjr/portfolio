@@ -7,8 +7,8 @@ export const seed: Content = {
   profile: {
     firstName: "Jawad",
     lastName: "ur Rehman",
-    headline: "AI Engineer · Co-Founder @ InferaCode",
-    roles: ["AI Engineer & Founder", "Full-Stack AI Developer", "GenAI Strategist", "LLM Solutions Architect"],
+    headline: "AI Full-Stack Engineer · Co-founder & CEO, InferaCode",
+    roles: ["AI Full-Stack Engineer", "Co-founder & CEO, InferaCode", "AI agents on your business data", "Web & mobile apps, idea to MVP"],
     lead: "I turn ideas into MVPs and real products, with AI agents that answer from your business data.",
     statement:
       "I bridge the gap between sophisticated AI models and real-world utility, owning the last mile from research prototype to a product people pay for.",
@@ -43,15 +43,14 @@ export const seed: Content = {
     band: ["InferaCode", "Agentic AI", "RAG Systems", "LLMs from Scratch", "Full-Stack AI", "RC3 Winner", "Ship to Production"],
     stats: [
       { value: 2, suffix: "+", label: "Years shipping AI" },
-      { value: 10, suffix: "+", label: "AI solutions shipped" },
       { value: 1, suffix: "st", label: "Place, Riphah RC3" },
       { value: 3.8, label: "CGPA at UCP (of 4.0)" },
     ],
     seo: {
-      title: "M Jawad ur Rehman · AI Engineer & Co-Founder of InferaCode",
+      title: "M Jawad ur Rehman · AI Full-Stack Engineer & Co-founder of InferaCode",
       description:
-        "AI engineer and co-founder of InferaCode. I build agentic systems, RAG pipelines and full-stack AI products, from LLM internals to production.",
-      keywords: ["AI Engineer", "Applied AI Engineer", "InferaCode", "Agentic AI", "RAG", "LLM", "GenAI", "GoHighLevel", "Next.js", "FastAPI", "Django", "PyTorch", "Lahore", "Pakistan"],
+        "AI full-stack engineer and co-founder of InferaCode. I turn ideas into MVPs and real products, with AI agents that answer from your business data.",
+      keywords: ["AI Full-Stack Engineer", "AI Engineer", "InferaCode", "Agentic AI", "RAG", "LLM", "GenAI", "GoHighLevel", "Next.js", "FastAPI", "Django", "PyTorch", "Lahore", "Pakistan"],
     },
   },
 
@@ -60,7 +59,7 @@ export const seed: Content = {
       id: "inferacode",
       name: "InferaCode",
       kind: "company",
-      role: "Co-Founder & CEO",
+      role: "Co-founder & CEO",
       since: "2025",
       status: "Operating",
       tagline: "We engineer software & AI systems founders bet their company on.",
@@ -86,6 +85,33 @@ export const seed: Content = {
   ],
 
   projects: [
+    {
+      slug: "pervez-furniture",
+      title: "Pervez Furniture",
+      subtitle: "Showroom website · InferaCode client work",
+      category: "fullstack",
+      industry: "Furniture retail",
+      year: "2026",
+      summary: "A mobile-first showroom for a Lahore furniture maker: the full catalogue on customers' phones, with one-tap ordering on WhatsApp.",
+      description:
+        "Pervez Furniture sells custom sofas, beds and dining sets from its Lahore factory showroom. Built with Qaseeb Ahmad under InferaCode: a fast, mobile-first website where customers browse the full catalogue on their phones and order straight on WhatsApp, with no cart or checkout to fill in.",
+      role: "Co-founder, InferaCode (built with Qaseeb Ahmad)",
+      tech: ["React", "TanStack Start", "Tailwind CSS", "Cloudflare"],
+      outcomes: [
+        { title: "Live client site", body: "Real products and real customer reviews at pervezfurniture.com." },
+        { title: "WhatsApp ordering", body: "Every product page pre-fills a WhatsApp order: no cart, checkout or account." },
+      ],
+      features: [
+        "Catalogue: sofas, beds, dining sets and chairs, filterable by category.",
+        "Product pages: image galleries, specifications and one-tap WhatsApp ordering.",
+        "Reviews: customer reviews with photo and video in a swipeable carousel.",
+        "Mobile first: sticky navigation, a tab bar and a floating WhatsApp button on every page.",
+      ],
+      liveUrl: "https://pervezfurniture.com",
+      cover: { src: "/media/projects/pervez-furniture.webp", alt: "Pervez Furniture showroom website", width: 1600, height: 1000 },
+      gallery: [],
+      featured: true,
+    },
     {
       slug: "minilm",
       title: "MiniLM",
@@ -167,6 +193,33 @@ export const seed: Content = {
       featured: false,
     },
     {
+      slug: "medicare-ai",
+      title: "MediCare AI",
+      subtitle: "Clinical intake assistant",
+      category: "ai",
+      industry: "Healthcare AI",
+      year: "2026",
+      summary: "A FastAPI + LangGraph clinical intake assistant. Built at the UMT TechVerse AI Hackathon (team Skill-Forge).",
+      description:
+        "An intelligent medical intake assistant: it interviews the patient in their language, flags red flags for triage and hands the doctor structured information before the consultation. Decision support only, not a diagnostic or treatment tool. Built at the UMT TechVerse AI Hackathon (team Skill-Forge).",
+      role: "AI engineer",
+      tech: ["FastAPI", "LangGraph", "Python", "Docker"],
+      outcomes: [
+        { title: "Real-time triage", body: "Red flags surface for the doctor during intake." },
+        { title: "Built for real clinics", body: "Multilingual, voice-enabled and ready for WhatsApp." },
+      ],
+      features: [
+        "Intake interview: a LangGraph agent asks the questions a doctor would.",
+        "Triage: red flags are identified and highlighted.",
+        "Multilingual and voice: patients answer in their own language.",
+        "Safe by design: decision support for physicians, never a diagnosis or prescription.",
+      ],
+      liveUrl: "https://itxmjr-medicare-ai.hf.space",
+      githubUrl: "https://github.com/itxmjr/MediCare-AI",
+      gallery: [],
+      featured: false,
+    },
+    {
       slug: "language-translator",
       title: "Language Translator",
       category: "fullstack",
@@ -242,7 +295,7 @@ export const seed: Content = {
   experience: [
     {
       id: "inferacode",
-      role: "Co-Founder & CEO",
+      role: "Co-founder & CEO",
       org: "InferaCode",
       period: "2025 — Present",
       description: "Co-founded and run InferaCode, building 0-to-1 MVPs, production web apps and AI systems (agents, RAG pipelines) for founders.",
@@ -271,7 +324,7 @@ export const seed: Content = {
       org: "MacroCoderz",
       period: "Feb 2026 — May 2026",
       description:
-        "Built scalable Python (Django/FastAPI) backends and REST APIs for Next.js frontends, integrated LLM features and retrieval systems, and deployed on AWS & GCP with Docker.",
+        "Built Python (Django/FastAPI) backends and REST APIs for Next.js frontends with LLM features and retrieval, deployed on AWS & GCP with Docker. Shipped AI assistants on web chat, WhatsApp, Slack, Instagram, Facebook, GoHighLevel and HubSpot.",
       tags: ["Django", "FastAPI", "PostgreSQL", "AWS", "LLMs"],
     },
     {
@@ -290,14 +343,6 @@ export const seed: Content = {
       description: "Delivered full-stack AI apps with FastAPI + Next.js: a translator, a retrieval chatbot and an LSTM music generator.",
       tags: ["FastAPI", "Next.js", "PyTorch", "NLP"],
     },
-    {
-      id: "self-directed",
-      role: "Machine Learning Engineer",
-      org: "Self-directed",
-      period: "Feb 2023 — Nov 2024",
-      description: "Learned ML and deep learning fundamentals through real, self-initiated implementations rather than guided tutorials.",
-      tags: ["PyTorch", "Deep Learning"],
-    },
   ],
 
   education: [
@@ -314,22 +359,135 @@ export const seed: Content = {
     },
   ],
 
-  certifications: [],
-
-  achievements: [
+  certifications: [
     {
-      id: "riphah-rc3",
-      title: "1st place among university teams",
-      event: "Riphah RC3 Speed Programming Competition",
-      placement: "1st Place",
+      id: "codealpha-ai-internship",
+      title: "Artificial Intelligence Internship: Certificate of Completion",
+      issuer: "CodeAlpha",
+      date: "Dec 2025",
+      detail: "Virtual AI internship, 20 Nov to 20 Dec 2025: full-stack AI apps with FastAPI and Next.js.",
+      skills: ["FastAPI", "Next.js", "NLP", "Computer Vision"],
+      category: "technical",
+      image: { src: "/media/certifications/codealpha-ai-internship.webp", alt: "CodeAlpha AI internship certificate of completion", width: 1280, height: 904 },
+    },
+    {
+      id: "ibm-genai-llms",
+      title: "Generative AI and LLMs: Architecture and Data Preparation",
+      issuer: "IBM",
+      date: "Feb 2025",
+      detail: "LLM architectures and preparing data for generative AI.",
+      skills: ["LLMs", "Generative AI"],
+      category: "technical",
+    },
+    {
+      id: "google-cloud-intro-llms",
+      title: "Introduction to Large Language Models",
+      issuer: "Google Cloud",
+      date: "Feb 2025",
+      detail: "What LLMs are, how they work and where they fit.",
+      skills: ["LLMs"],
+      category: "technical",
+    },
+    {
+      id: "google-cloud-responsible-ai",
+      title: "Responsible AI: Applying AI Principles with Google Cloud",
+      issuer: "Google Cloud",
+      date: "Jan 2025",
+      detail: "Putting AI principles into practice in real projects.",
+      skills: ["Responsible AI"],
+      category: "technical",
+    },
+    {
+      id: "google-cloud-generative-ai",
+      title: "Generative AI",
+      issuer: "Google Cloud",
+      date: "Jul 2025",
+      detail: "Foundations of generative AI on Google Cloud.",
+      skills: ["Generative AI"],
+      category: "technical",
+    },
+    {
+      id: "google-cloud-genai-specialization",
+      title: "Generative AI Specialization",
+      issuer: "Google Cloud",
       date: "",
-      description: "Won the Riphah RC3 Speed Programming Competition, securing first place among the competing university teams.",
-      tags: ["Speed programming", "Algorithms"],
-      images: [],
+      detail: "Multi-course specialization in generative AI.",
+      skills: ["Generative AI", "LLMs"],
+      category: "technical",
+    },
+    {
+      id: "umt-techverse-ai-hackathon",
+      title: "UMT TechVerse AI Hackathon",
+      issuer: "University of Management and Technology",
+      date: "2026",
+      detail: "48-hour AI hackathon with team Skill-Forge, where I built MediCare AI.",
+      skills: ["LangGraph", "FastAPI"],
+      category: "participation",
+      image: { src: "/media/certifications/umt-techverse-ai-hackathon.webp", alt: "UMT TechVerse AI Hackathon certificate", width: 1280, height: 905 },
+    },
+    {
+      id: "iec-takhleeq-hackathon",
+      title: "IEC x IEEE CS UCP x Takhleeq Hackathon",
+      issuer: "IEC, IEEE Computer Society UCP and Takhleeq",
+      date: "2026",
+      detail: "Hackathon where UcpGPT began as an EdTech MVP: RAG over course material.",
+      skills: ["RAG", "FastAPI", "Next.js"],
+      category: "participation",
+      image: { src: "/media/certifications/iec-takhleeq-hackathon.webp", alt: "IEC x IEEE CS UCP x Takhleeq hackathon certificate of participation", width: 1280, height: 919 },
+    },
+    {
+      id: "think2code",
+      title: "Think2Code Competition",
+      issuer: "IEEE Computer Society UCP",
+      date: "",
+      detail: "Programming competition at the University of Central Punjab.",
+      skills: ["Problem solving"],
+      category: "participation",
+      image: { src: "/media/certifications/think2code.webp", alt: "Think2Code competition certificate", width: 1280, height: 902 },
     },
   ],
 
-  testimonials: [],
+  achievements: [
+    {
+      id: "riphah-rc3-2026",
+      title: "2nd place in Mobile App Development",
+      event: "Riphah Computing Challenge Cup (RC3) 2026",
+      placement: "2nd Place",
+      date: "Nov 2026",
+      description: "Built Hearth, a native Android app for shared household expenses, pantry and budgets, in 5 hours with Qaseeb Ahmad, without AI coding tools. Placed runner-up.",
+      project: "Hearth",
+      tags: ["Android", "Kotlin", "Jetpack Compose", "Node.js"],
+      images: [{ src: "/media/achievements/rc3-2026-certificate.webp", alt: "RC3 2026 Mobile App Development certificate", width: 1600, height: 1132 }],
+      url: "https://www.riphahrc3.org/results",
+    },
+    {
+      id: "riphah-rc3",
+      title: "1st place in Speed Programming",
+      event: "Riphah Computing Challenge Cup (RC3) 2025",
+      placement: "1st Place",
+      date: "Nov 2025",
+      description: "Won Speed Programming with Sajad Saleem, against teams from 20+ universities.",
+      tags: ["Speed programming", "Algorithms"],
+      images: [
+        { src: "/media/achievements/rc3-2025-3.webp", alt: "Holding the RC3 2025 Speed Programming first-place trophy", width: 1280, height: 1600 },
+        { src: "/media/achievements/rc3-2025-1.webp", alt: "Receiving the RC3 2025 trophy with teammate Sajad Saleem", width: 1280, height: 1600 },
+        { src: "/media/achievements/rc3-2025-2.webp", alt: "RC3 2025 award ceremony with the organisers", width: 1280, height: 1600 },
+        { src: "/media/achievements/rc3-2025-4.webp", alt: "RC3 2025 certificate of achievement", width: 1280, height: 1600 },
+      ],
+    },
+  ],
+
+  testimonials: [
+    {
+      id: "pervez-furniture",
+      quote:
+        "InferaCode built our showroom website the way our customers shop: on their phones. Every sofa, bed and dining set is in one catalogue, and orders come straight to us on WhatsApp. They understood our business and delivered exactly what we asked for.",
+      name: "Muhammad Pervez",
+      role: "Owner",
+      company: "Pervez Furniture",
+      url: "https://pervezfurniture.com",
+    },
+  ],
 
   radar: [
     { id: "architecture", label: "AI Architecture", value: 98 },
@@ -455,33 +613,5 @@ export const seed: Content = {
   ],
 };
 
-/* Kept but not published (loaded into Supabase with published = false).
-   Testimonials from v1 are hidden until confirmed as real client quotes. */
-export const drafts: Partial<Pick<Content, "testimonials">> = {
-  testimonials: [
-    {
-      id: "sarah-chen",
-      quote:
-        "MJR delivered an exceptional AI chatbot that transformed our customer support. His deep understanding of NLP and clean code made the integration seamless.",
-      name: "Sarah Chen",
-      role: "CTO",
-      company: "TechFlow",
-    },
-    {
-      id: "david-park",
-      quote:
-        "Working with MJR was a game-changer. He built a custom ML pipeline that cut our data processing time by 60%. Highly recommend for any AI project.",
-      name: "David Park",
-      role: "Founder",
-      company: "DataScale",
-    },
-    {
-      id: "emma-rodriguez",
-      quote:
-        "Professional, responsive, and technically brilliant. MJR's music generation tool exceeded our expectations in both quality and delivery time.",
-      name: "Emma Rodriguez",
-      role: "Product Lead",
-      company: "SoundAI",
-    },
-  ],
-};
+/* Kept but not published (loaded into Supabase with published = false). */
+export const drafts: Partial<Pick<Content, "testimonials">> = {};
