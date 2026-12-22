@@ -114,6 +114,8 @@ export interface Experience {
   period: string;
   description: string;
   tags: string[];
+  /** Public site of the organisation or the work, shown as a link on the name. */
+  url?: string;
 }
 
 export interface Education {

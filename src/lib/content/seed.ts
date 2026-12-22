@@ -317,6 +317,7 @@ export const seed: Content = {
       description:
         "Architected a full outbound sales infrastructure inside GoHighLevel for a US contractor-acquisition business: compliant phone lines (A2P 10DLC), a 7-stage pipeline, 8 automation workflows and a reusable Master Snapshot.",
       tags: ["GoHighLevel", "Automation", "A2P 10DLC", "Next.js"],
+      url: "https://www.operationworkflow.com",
     },
     {
       id: "macrocoderz",

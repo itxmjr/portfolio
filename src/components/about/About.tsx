@@ -85,7 +85,16 @@ export function About({ profile, experience, education, certifications, skills, 
                     />
                     <p className="font-mono text-xs text-muted">{e.period}</p>
                     <h4 className="mt-1 text-lg font-bold tracking-tight">
-                      {e.role} <span className="font-serif text-xl font-normal italic text-accent-ink">@ {e.org}</span>
+                      {e.role} <span className="font-serif text-xl font-normal italic text-accent-ink">
+                        @{" "}
+                        {e.url ? (
+                          <a href={e.url} target="_blank" rel="noopener noreferrer" className="underline decoration-accent/50 underline-offset-4 hover:decoration-accent">
+                            {e.org}
+                          </a>
+                        ) : (
+                          e.org
+                        )}
+                      </span>
                     </h4>
                     <p className="mt-1.5 text-sm leading-relaxed text-muted">{e.description}</p>
                     <ul className="mt-2.5 flex flex-wrap gap-1.5">

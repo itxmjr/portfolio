@@ -97,7 +97,7 @@ export const project = z.object({
   featured: z.boolean().default(false),
 });
 
-export const experience = z.object({ id, role: str.min(1), org: str.min(1), period: str, description: str, tags: strs });
+export const experience = z.object({ id, role: str.min(1), org: str.min(1), period: str, description: str, tags: strs, url });
 
 export const education = z.object({
   id,

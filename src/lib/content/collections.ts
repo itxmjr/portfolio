@@ -152,6 +152,7 @@ export const collections: Record<CollectionKey, CollectionDef> = {
       { name: "org", label: "Organisation", type: "text", required: true },
       idField(),
       { name: "period", label: "Period", type: "text", help: "e.g. 2025 — Present" },
+      { name: "url", label: "Link (optional)", type: "url", help: "Public site, shown as a link on the organisation" },
       { name: "description", label: "Description", type: "textarea", wide: true },
       { name: "tags", label: "Tags", type: "list" },
     ],
