@@ -132,7 +132,7 @@ export const collections: Record<CollectionKey, CollectionDef> = {
       idField(),
       { name: "issuer", label: "Issuer", type: "text" },
       { name: "date", label: "Date", type: "text" },
-      { name: "category", label: "Category", type: "select", options: [{ value: "technical", label: "Technical & AI" }, { value: "leadership", label: "Leadership & honours" }] },
+      { name: "category", label: "Category", type: "select", options: [{ value: "technical", label: "Technical & AI" }, { value: "leadership", label: "Leadership & honours" }, { value: "participation", label: "Participation" }] },
       { name: "detail", label: "Detail", type: "textarea", wide: true },
       { name: "skills", label: "Skills", type: "list" },
       { name: "credentialUrl", label: "Verify URL", type: "url" },

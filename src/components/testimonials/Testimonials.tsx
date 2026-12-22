@@ -54,10 +54,10 @@ export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) 
                         href={t.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`${t.name} on LinkedIn`}
+                        aria-label={/linkedin\.com/.test(t.url) ? `${t.name} on LinkedIn` : `${t.company || t.name} website`}
                         className="grid size-10 place-items-center rounded-full border border-current/20 transition-colors hover:bg-accent hover:text-on-accent"
                       >
-                        <Icon name="linkedin" className="size-4" />
+                        <Icon name={/linkedin\.com/.test(t.url) ? "linkedin" : "external"} className="size-4" />
                       </a>
                     )}
                   </figcaption>

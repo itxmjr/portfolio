@@ -23,7 +23,7 @@ export interface Socials {
 export interface Profile {
   firstName: string;
   lastName: string;
-  headline: string; // "AI Engineer · Co-Founder @ InferaCode"
+  headline: string; // "AI Full-Stack Engineer · Co-founder & CEO, InferaCode"
   roles: string[]; // typewriter cycle
   lead: string; // hero paragraph
   statement: string; // about statement (words reveal)
@@ -125,7 +125,7 @@ export interface Education {
   stats: { label: string; value: string }[];
 }
 
-export type CertificationCategory = "technical" | "leadership";
+export type CertificationCategory = "technical" | "leadership" | "participation";
 
 export interface Certification {
   id: string;

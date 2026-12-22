@@ -86,6 +86,7 @@ export const aboutCopy = {
       { id: "all", label: "All" },
       { id: "technical", label: "Technical & AI" },
       { id: "leadership", label: "Leadership & honours" },
+      { id: "participation", label: "Participation" },
     ],
     inspect: "Inspect",
     verify: "Verify credential",
@@ -100,7 +101,7 @@ export const aboutCopy = {
   resume: "Download résumé",
 } as const;
 
-export const winsCopy = { inspect: "View photo", source: "View post", close: "Close", project: "Built" } as const;
+export const winsCopy = { inspect: "View photo", source: "View source", close: "Close", project: "Built" } as const;
 
 export const contactCopy = {
   kicker: "Contact",

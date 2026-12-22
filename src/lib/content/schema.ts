@@ -115,7 +115,7 @@ export const certification = z.object({
   date: str,
   detail: str,
   skills: strs,
-  category: z.enum(["technical", "leadership"]),
+  category: z.enum(["technical", "leadership", "participation"]),
   credentialUrl: url,
   image: media.optional(),
 });

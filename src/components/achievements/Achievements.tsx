@@ -55,7 +55,8 @@ export function Achievements({ items }: { items: Achievement[] }) {
         <SectionHeading meta={sections.wins} />
         <div className="grid grid-cols-12 gap-5">
           {items.map((a, i) => {
-            const wide = i === 0 || items.length === 1;
+            // The first card is wide, and so is a last card that would otherwise sit alone in its row.
+            const wide = i === 0 || (i === items.length - 1 && (items.length - 1) % 2 === 1);
             return (
               <Reveal key={a.id} delay={(i % 2) * 0.08} className={cn("col-span-12", !wide && "lg:col-span-6")}>
                 <BentoTile className="p-4 md:p-5">
