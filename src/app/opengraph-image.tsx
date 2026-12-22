@@ -21,7 +21,7 @@ export default async function Image() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 132, fontWeight: 800, letterSpacing: -6, lineHeight: 0.95, display: "flex" }}>
-            {profile.firstName}
+            {`M ${profile.firstName}`}
             <span style={{ color: accent.dark }}>.</span>
           </div>
           <div style={{ fontSize: 44, marginTop: 18, color: "#98a1b1" }}>{profile.headline}</div>

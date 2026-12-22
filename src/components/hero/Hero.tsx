@@ -49,6 +49,7 @@ export function Hero({ profile, settings }: { profile: Profile; settings: Settin
           <h1 className="relative z-0 flex w-full flex-col">
             <span className="sr-only">{`M ${profile.firstName} ${profile.lastName} — ${profile.headline}`}</span>
             <span aria-hidden="true" className="flex items-baseline gap-[0.08em]">
+              <RevealText onLoad delay={0.08} text="M" className="font-serif text-[clamp(2rem,min(6.5vw,7.5svh),6.5rem)] italic leading-none text-accent-ink max-sm:text-[9vw]" />
               <RevealText onLoad delay={0.1} text={profile.firstName} className="text-hero-serif max-sm:text-[24vw]" />
               <RevealText onLoad delay={0.15} text="." className="text-hero-serif text-accent max-sm:text-[24vw]" />
             </span>

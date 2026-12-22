@@ -65,7 +65,7 @@ export function Footer({ profile }: { profile: Profile }) {
       </Container>
 
       <div aria-hidden="true" className="mt-16 select-none overflow-hidden whitespace-nowrap px-2 text-center text-[11vw] leading-[0.78] text-on-panel/[0.07]">
-        <RevealText text={`${profile.firstName} ${profile.lastName}`} className="font-extrabold tracking-[-0.06em]" stagger={0.04} />
+        <RevealText text={fullName(profile)} className="font-extrabold tracking-[-0.06em]" stagger={0.04} />
       </div>
 
       <Container className="flex items-center justify-between gap-4 border-t border-panel-line py-6 pr-20 text-xs text-on-panel/60 sm:gap-6 sm:py-8 sm:pr-24 sm:text-sm md:pr-28">

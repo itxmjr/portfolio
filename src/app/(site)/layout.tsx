@@ -28,7 +28,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
         {ui.skipLink}
       </a>
       <div className="relative z-10">
-        <Header wordmark={{ serif: profile.firstName, sans: profile.lastName }} bookingHref={bookingUrl(profile)} socials={socialItems(profile)} />
+        <Header wordmark={{ serif: `M ${profile.firstName}`, sans: profile.lastName }} bookingHref={bookingUrl(profile)} socials={socialItems(profile)} />
         {children}
         <Footer profile={profile} />
       </div>
