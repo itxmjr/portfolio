@@ -57,6 +57,7 @@ export const collections: Record<CollectionKey, CollectionDef> = {
     schema: S.project,
     fields: [
       { name: "title", label: "Title", type: "text", required: true },
+      { name: "subtitle", label: "Subtitle", type: "text", help: "Optional short line under the name" },
       { name: "slug", label: "Slug", type: "text", required: true, help: "URL: /projects/<slug>" },
       { name: "category", label: "Category", type: "select", options: [{ value: "ai", label: "AI systems" }, { value: "fullstack", label: "Full stack" }, { value: "research", label: "Research & ML" }] },
       { name: "featured", label: "Featured (large card)", type: "boolean" },

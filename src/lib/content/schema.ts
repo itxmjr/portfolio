@@ -80,6 +80,7 @@ export const venture = z.object({
 export const project = z.object({
   slug: id,
   title: str.min(1),
+  subtitle: opt,
   category: z.enum(["ai", "fullstack", "research"]),
   industry: str,
   year: str,

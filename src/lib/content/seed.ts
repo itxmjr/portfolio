@@ -1,7 +1,7 @@
 import type { Content } from "./types";
 
 /* Seed content: the single source of truth until Supabase is connected, and the
-   source for supabase/seed.sql. Entries marked "(sample)" are placeholders to replace. */
+   source for supabase/seed.sql. */
 
 export const seed: Content = {
   profile: {
@@ -72,23 +72,24 @@ export const seed: Content = {
       logo: { src: "/media/ventures/inferacode.svg", alt: "InferaCode logo", width: 64, height: 64 },
     },
     {
-      id: "startup",
-      name: "Your startup (sample)",
+      id: "zeroclick",
+      name: "ZeroClick",
       kind: "startup",
-      role: "Co-founder",
-      since: "2026",
-      status: "Building",
-      tagline: "One line on what the startup does (sample).",
-      description: "Replace this in the admin panel with the problem, the product and the traction so far.",
-      highlights: ["Problem", "Product", "Traction"],
+      role: "",
+      since: "",
+      status: "",
+      tagline: "Coming soon.",
+      description: "",
+      highlights: [],
       cofounders: [],
     },
   ],
 
   projects: [
     {
-      slug: "llm-from-scratch",
-      title: "LLM From Scratch",
+      slug: "minilm",
+      title: "MiniLM",
+      subtitle: "LLM from scratch",
       category: "research",
       industry: "Generative AI",
       year: "2025",
@@ -107,14 +108,15 @@ export const seed: Content = {
         "Training loop: tokenizer, efficient batching and a CUDA-accelerated optimisation loop.",
         "Generation: autoregressive decoding with top-k and temperature sampling controls.",
       ],
-      githubUrl: "https://github.com/itxmjr/LLM-From-Scratch",
-      cover: { src: "/media/projects/llm-from-scratch.webp", alt: "LLM From Scratch notebook and architecture", width: 1010, height: 646 },
+      githubUrl: "https://github.com/itxmjr/MiniLM",
+      cover: { src: "/media/projects/llm-from-scratch.webp", alt: "MiniLM notebook and architecture", width: 1010, height: 646 },
       gallery: [],
       featured: true,
     },
     {
-      slug: "ai-music-generator",
-      title: "AI Music Generator",
+      slug: "mymusicgen",
+      title: "MyMusicGen",
+      subtitle: "AI music generator",
       category: "ai",
       industry: "Audio AI",
       year: "2025",
@@ -133,14 +135,15 @@ export const seed: Content = {
         "MIDI export: every generation downloads as a standard MIDI file.",
       ],
       liveUrl: "https://mymusicgen.vercel.app",
-      githubUrl: "https://github.com/itxmjr/Music-Generator",
-      cover: { src: "/media/projects/mymusicgen.webp", alt: "AI Music Generator interface", width: 1600, height: 900 },
+      githubUrl: "https://github.com/itxmjr/MyMusicGen",
+      cover: { src: "/media/projects/mymusicgen.webp", alt: "MyMusicGen interface", width: 1600, height: 900 },
       gallery: [],
       featured: true,
     },
     {
-      slug: "knowledge-assistant",
-      title: "Knowledge Assistant",
+      slug: "askfaq",
+      title: "AskFAQ",
+      subtitle: "FAQ assistant",
       category: "ai",
       industry: "Artificial Intelligence",
       year: "2025",
@@ -159,8 +162,8 @@ export const seed: Content = {
         "Configurable: swap the JSON knowledge base without touching code.",
       ],
       liveUrl: "https://itxmjr-knowledge-assistant.hf.space/",
-      githubUrl: "https://github.com/itxmjr/Knowledge-Assistant",
-      cover: { src: "/media/projects/knowledge-assistant.webp", alt: "Knowledge Assistant chat interface", width: 1335, height: 768 },
+      githubUrl: "https://github.com/itxmjr/AskFAQ",
+      cover: { src: "/media/projects/knowledge-assistant.webp", alt: "AskFAQ chat interface", width: 1335, height: 768 },
       gallery: [],
       featured: false,
     },
@@ -203,7 +206,6 @@ export const seed: Content = {
       tech: ["Python", "Scikit-Learn", "Pandas", "yfinance"],
       outcomes: [
         { title: "Automated data pipeline", body: "Seamlessly downloads historical stock data." },
-        { title: "96% accuracy (LR)", body: "Achieved high R² scores on historical market data." },
       ],
       features: [
         "Data pipeline: pulls historical prices through yfinance automatically.",
@@ -215,14 +217,15 @@ export const seed: Content = {
       featured: false,
     },
     {
-      slug: "exploratory-data-analysis",
-      title: "Exploratory Data Analysis",
+      slug: "iriseda",
+      title: "IrisEDA",
+      subtitle: "Exploratory data analysis",
       category: "research",
       industry: "Data Analysis",
       year: "2024",
-      summary: "Cleaning, preprocessing and visual storytelling across several real-world datasets.",
+      summary: "Exploratory data analysis of the Iris dataset: summary statistics, distributions and feature relationships.",
       description:
-        "A comprehensive data analysis project that explores and visualizes various datasets to extract meaningful insights. The project covers data cleaning, preprocessing, exploratory data analysis, and visualization.",
+        "Exploratory data analysis of the Iris dataset: summary statistics, distributions and feature relationships with pandas, seaborn and matplotlib.",
       role: "Data analyst",
       tech: ["Python", "Pandas", "Matplotlib", "Seaborn"],
       outcomes: [
@@ -230,7 +233,7 @@ export const seed: Content = {
         { title: "Data visualization", body: "Visualized data to extract meaningful insights." },
       ],
       features: ["Cleaning: handled missing values, outliers and types.", "Visualisation: charts that explain the story in the data."],
-      githubUrl: "https://github.com/itxmjr/Exploratory-Data-Analysis",
+      githubUrl: "https://github.com/itxmjr/IrisEDA",
       cover: { src: "/media/projects/exploratory-data-analysis.webp", alt: "Exploratory data analysis charts", width: 1310, height: 1023 },
       gallery: [],
       featured: false,
@@ -312,26 +315,7 @@ export const seed: Content = {
     },
   ],
 
-  certifications: [
-    {
-      id: "sample-technical",
-      title: "Certificate title (sample)",
-      issuer: "Issuer",
-      date: "2025",
-      detail: "Replace in the admin panel: what the course covered and what you built.",
-      skills: ["Python", "LangChain"],
-      category: "technical",
-    },
-    {
-      id: "sample-leadership",
-      title: "Leadership or honour (sample)",
-      issuer: "Organisation",
-      date: "2025",
-      detail: "Replace in the admin panel with a real certificate or honour.",
-      skills: ["Leadership"],
-      category: "leadership",
-    },
-  ],
+  certifications: [],
 
   achievements: [
     {

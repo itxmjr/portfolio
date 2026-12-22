@@ -89,6 +89,8 @@ export interface Outcome {
 export interface Project {
   slug: string;
   title: string;
+  /** Short line under the name, e.g. what a repo-named project is. */
+  subtitle?: string;
   category: ProjectCategory;
   industry: string;
   year: string;

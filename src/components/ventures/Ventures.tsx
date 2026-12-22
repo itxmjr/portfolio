@@ -31,8 +31,8 @@ function VentureTile({ v, lead }: { v: Venture; lead: boolean }) {
         <h3 className={cn("mt-8 font-sans font-extrabold tracking-[-0.04em]", lead ? "text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.9]" : "text-[clamp(2rem,3.4vw,3rem)] leading-[0.95]")}>
           {v.name}
         </h3>
-        <p className={cn("mt-4 font-serif italic", lead ? "text-[clamp(1.5rem,2.4vw,2.25rem)] text-accent" : "text-2xl text-accent-ink")}>{v.tagline}</p>
-        <p className={cn("mt-5 max-w-[58ch] leading-relaxed", onPanel ? "text-on-panel/70" : "text-muted")}>{v.description}</p>
+        {v.tagline && <p className={cn("mt-4 font-serif italic", lead ? "text-[clamp(1.5rem,2.4vw,2.25rem)] text-accent" : "text-2xl text-accent-ink")}>{v.tagline}</p>}
+        {v.description && <p className={cn("mt-5 max-w-[58ch] leading-relaxed", onPanel ? "text-on-panel/70" : "text-muted")}>{v.description}</p>}
         {v.cofounders.length > 0 && (
           <p className={cn("mt-4 text-sm", onPanel ? "text-on-panel/70" : "text-muted")}>
             {`${venturesCopy.cofounded} `}
@@ -65,7 +65,9 @@ function VentureTile({ v, lead }: { v: Venture; lead: boolean }) {
             [venturesCopy.role, v.role],
             [venturesCopy.since, v.since],
             [venturesCopy.status, v.status],
-          ].map(([k, val]) => (
+          ]
+            .filter(([, val]) => val)
+            .map(([k, val]) => (
             <div key={k}>
               <dt className={onPanel ? "text-on-panel/50" : "text-muted"}>{k}</dt>
               <dd className="mt-1 font-semibold">{val}</dd>

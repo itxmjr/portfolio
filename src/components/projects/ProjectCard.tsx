@@ -65,6 +65,7 @@ export const ProjectCard = forwardRef<HTMLElement, ProjectCardProps>(function Pr
           {project.title}
         </Link>
       </h3>
+      {project.subtitle && <p className={cn("mt-1 font-serif text-xl italic text-accent-ink group-hover:text-on-panel/80", fade)}>{project.subtitle}</p>}
       <p className={cn("mt-3 max-w-[52ch] text-muted group-hover:text-on-panel/70", fade)}>{project.summary}</p>
       <ul className="mt-5 flex flex-wrap gap-1.5">
         {project.tech.slice(0, cover ? 5 : 4).map((t) => (

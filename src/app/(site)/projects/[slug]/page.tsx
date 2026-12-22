@@ -75,6 +75,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           <h1 className="mt-6 max-w-[18ch] text-[clamp(2.75rem,6.5vw,6.5rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
             <RevealText onLoad delay={0.1} text={project.title} />
           </h1>
+          {project.subtitle && (
+            <Reveal onLoad delay={0.25}>
+              <p className="mt-3 font-serif text-[clamp(1.5rem,2.6vw,2.5rem)] italic text-accent-ink">{project.subtitle}</p>
+            </Reveal>
+          )}
           <Reveal onLoad delay={0.4} className="mt-8 grid grid-cols-12 items-end gap-x-6 gap-y-8">
             <p className="col-span-12 max-w-[52ch] text-lead md:col-span-7">{project.description}</p>
             <div className="col-span-12 flex flex-wrap gap-3 md:col-span-5 md:justify-end">
